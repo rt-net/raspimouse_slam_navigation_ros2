@@ -20,12 +20,13 @@ from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+from launch_ros.descriptions import Parameter
 
 
 def generate_launch_description():
     declare_arg_use_sim_time = DeclareLaunchArgument(
         'use_sim_time',
-        default_value='True',
+        default_value='False',
         description='True: Simulate, False: Machine',
     )
 
@@ -53,7 +54,7 @@ def generate_launch_description():
         description='The full path to the rviz file',
     )
 
-    use_sim_time = LaunchConfiguration('use_sim_time', default='False')
+    use_sim_time = LaunchConfiguration('use_sim_time')
     map_yaml_file = LaunchConfiguration('map')
     params_file = LaunchConfiguration('params_file')
     rviz2_file = LaunchConfiguration('rviz2_file')
@@ -75,7 +76,7 @@ def generate_launch_description():
         executable='rviz2',
         output='screen',
         arguments=['-d', rviz2_file],
-        parameters=[{'use_sim_time': use_sim_time}],
+        parameters=[Parameter('use_sim_time', use_sim_time, value_type=bool)],
     )
 
     return LaunchDescription(
