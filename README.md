@@ -76,7 +76,7 @@ source ~/ros2_ws/install/setup.bash
 
 ## QuickStart
 
-SLAMで地図生成を行い、その地図を利用してRaspberry Pi Mouseを自律移動させます。それぞれの詳しい動かし方などについては[SLAM](#slam)、[ナビゲーション](#navigation)を参照してください。ここでは例として、ゲームパッドのLogicool F710とレーザ測域センサのRPLIDAR A1を使用しています。
+実機でSLAMによる地図生成を行い、その地図を利用してRaspberry Pi Mouseを自律移動させます。それぞれの詳しい動かし方などについては[SLAM](#slam)、[ナビゲーション](#navigation)を参照してください。ここでは例として、ゲームパッドのLogicool F710とレーザ測域センサのRPLIDAR A1を使用しています。
 
 ### SLAM
 
@@ -91,7 +91,8 @@ ros2 launch raspimouse_slam pc_slam.launch.py
 ## MAP_NAMEを地図ファイルの名前に置き換えてください
 ros2 run nav2_map_server map_saver_cli -f ~/MAP_NAME
 ```
-地図の保存が行えたら、各種ノードを終了して次に進んでください。
+
+地図の保存が完了したら、各種ノードを終了させ、次のNavigationへ進んでください。
 
 ### Navigation
 
