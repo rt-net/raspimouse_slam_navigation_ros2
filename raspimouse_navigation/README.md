@@ -113,7 +113,8 @@ ros2 service call /motor_power std_srvs/srv/SetBool data:\ true
 - `use_sim_time`
   - Type: `bool`
   - Default: `false`
-  - シミュレーション動作時は`true`、実機動作時は`false`を指定します。このパラメータは内部で起動される`Nav2`関連ノードで使用されます。
+  - シミュレーション動作時は`true`、実機動作時は`false`を指定します。この起動引数は内部で起動される`Nav2`関連ノードとRVizの両方に適用されます。
+  - 実機では引数を省略するとシステム時刻を使用します。Gazeboでは`use_sim_time:=true`を指定し、Gazeboが配信する`/clock`のシミュレーション時刻を使用します。
 
 [Nav2](https://docs.nav2.org/)のパラメータについては、以下を参照してください。
 
